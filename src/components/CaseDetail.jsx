@@ -12,6 +12,11 @@ export function CaseStatus({ status }) {
   return <span className="status">{STATUS[status]}</span>;
 }
 
+/** Where a case comes from: a live radar detection, or the illustrative set. */
+export function CaseSource({ source }) {
+  return source === "radar" ? <span className="tag plain">Radar</span> : <span className="tag plain">Demo</span>;
+}
+
 export default function CaseDetail({ c, onStatus, onAction, onExport }) {
   return (
     <div className="card detail">
@@ -20,10 +25,12 @@ export default function CaseDetail({ c, onStatus, onAction, onExport }) {
           <div className="row-gap">
             <PriorityTag priority={c.priority} />
             <span className="tag plain">{c.id}</span>
+            <CaseSource source={c.source} />
             <CaseStatus status={c.status} />
           </div>
           <h2>{c.title}</h2>
           <p className="meta">Detector: {c.detector} · confidence {c.confidence}%</p>
+          {c.status === "closed" && c.closedReason && <p className="meta">Closed: {c.closedReason}</p>}
         </div>
         <div className="actions">
           <button className="btn p" disabled={c.status === "reviewing" || c.status === "closed"} onClick={() => onStatus(c, "reviewing")}>Start review</button>
@@ -52,10 +59,20 @@ export default function CaseDetail({ c, onStatus, onAction, onExport }) {
 
         <section>
           <h3 className="h">Evidence attached</h3>
+          {c.chip && (
+            <figure className="chipfig">
+              <img src={c.chip} alt="Sentinel-1 radar image around the detection, 640 m across" />
+              <figcaption className="note">Sentinel-1 radar, 640 m across. The bright mark is the vessel.</figcaption>
+            </figure>
+          )}
           <ul className="plainlist">
             {c.evidence.map((t) => <li key={t}>{t}</li>)}
           </ul>
-          <p className="note">Illustrative case. Fictional vessels and times.</p>
+          {c.source === "radar" ? (
+            <p className="note">Real detection on Sentinel-1 imagery. Positions and times are measured, not invented.</p>
+          ) : (
+            <p className="note">Illustrative case. Fictional vessels and times.</p>
+          )}
         </section>
       </div>
 
