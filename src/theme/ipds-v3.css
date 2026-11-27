@@ -1,0 +1,75 @@
+/* Presight IPDS v3 — values decided after tokens.css was generated.
+   Taken from the v3 style guide (as baked into IPDS-v3/screens/*.html):
+   the surface ladder (light re-pitch B, dark D, 31 Aug 2026), the
+   state/severity run (26–31 Aug 2026) and the over-media tokens.
+   Remove a line here once tokens.css ships the same value.
+
+   Dark mode is the `.dark` class on <html>, same as tokens.css. */
+
+/* ── LADDER ─────────────────────────────────────────────────────────── */
+:root:not(.dark) {
+  --input: oklch(0.85 0.0145 89);
+  --muted: oklch(0.9126 0.0054 89);
+  --secondary: oklch(0.9126 0.0054 89);
+  --accent: oklch(0.2051 0.01 89 / 0.12);
+  --background: oklch(0.9908 0.0013 89);
+  --sidebar: oklch(0.9698 0.0054 89);
+  --shadow-md: var(--shadow-xs);
+  /* light surface ladder re-pitched 31 Aug: white card, recess, track */
+  --card: #FFFFFF;
+  --surface-sunken: #F6F5F1;
+  --segment-track: #E5E2D9;
+}
+:root.dark {
+  --input: oklch(1 0 0 / 0.24);
+  --background: oklch(0.218 0.0102 89);
+  --sidebar: oklch(0.1704 0.0096 89);
+  --panel: oklch(0.218 0.0102 89);
+  --surface-canvas: oklch(0.218 0.0102 89);
+  --card: oklch(0.1704 0.0096 89);
+  --popover: oklch(0.229 0.0103 89);
+  --popover-plate: oklch(0.229 0.0103 89);
+  --surface-raised: oklch(0.229 0.0103 89);
+  --segment-active: oklch(0.229 0.0103 89);
+  --muted: oklch(0.28 0.0109 89);
+  --secondary: oklch(0.28 0.0109 89);
+  --surface-sunken: oklch(0.28 0.0109 89);
+  --segment-track: oklch(0.28 0.0109 89);
+  --accent: oklch(0.9221 0.0071 89 / 0.10);
+  --border: oklch(1 0 0 / 0.12);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+  --muted-foreground: oklch(0.68 0.0167 89);
+  --shadow-md: inset 0 1px 0 0 oklch(1 0 0 / 0.14);
+  --shadow-sm: inset 0 1px 0 0 oklch(1 0 0 / 0.18);
+  --shadow-lg: var(--shadow-pop);
+  --shadow-xl: var(--shadow-pop);
+}
+
+/* ── STATE / SEVERITY ──────────────────────────────────────────────── */
+:root {
+  --success: #25860D; --success-subtle: #DFF9DA; --success-border: #25860D; --success-subtle-foreground: var(--foreground);
+  --caution: #AC7606; --caution-subtle: #FFECCC; --caution-border: #AC7606; --caution-subtle-foreground: var(--foreground);
+  --destructive: #D4341E; --destructive-subtle: #FFE5DC; --destructive-border: #D4341E; --destructive-subtle-foreground: var(--foreground);
+  --info: #1174E2; --info-subtle: #DBF2FF; --info-border: #1174E2; --info-subtle-foreground: var(--foreground);
+  --severity-low: #25860D; --severity-low-mark: #25860D; --severity-low-tint: #DFF9DA;
+  --severity-moderate: #AC7606; --severity-moderate-mark: #AC7606; --severity-moderate-tint: #FFECCC;
+  --severity-high: #D05D0A; --severity-high-mark: #D05D0A; --severity-high-tint: #FFE7D4;
+  --severity-critical: #D4341E; --severity-critical-mark: #D4341E; --severity-critical-tint: #FFE5DC;
+  --cat-blue: #17235B;
+  /* over media */
+  --mark-glyph: #FFFFFF;
+  --media-cast: 0 24px 56px -12px oklch(0 0 0 / 0.45), 0 6px 14px -4px oklch(0 0 0 / 0.32);
+  --mark-cast: 0 2px 6px 0 oklch(0 0 0 / 0.45);
+}
+:root.dark {
+  --success: #25860D; --success-subtle: #11280E; --success-border: #25860D; --success-subtle-foreground: var(--foreground);
+  --caution: #AC7606; --caution-subtle: #301D00; --caution-border: #AC7606; --caution-subtle-foreground: var(--foreground);
+  --destructive: #D4341E; --destructive-subtle: #381610; --destructive-border: #D4341E; --destructive-subtle-foreground: var(--foreground);
+  --info: #1174E2; --info-subtle: #0E223B; --info-border: #1174E2; --info-subtle-foreground: var(--foreground);
+  --severity-low: #25860D; --severity-low-mark: #25860D; --severity-low-tint: #11280E;
+  --severity-moderate: #AC7606; --severity-moderate-mark: #AC7606; --severity-moderate-tint: #301D00;
+  --severity-high: #D05D0A; --severity-high-mark: #D05D0A; --severity-high-tint: #361808;
+  --severity-critical: #D4341E; --severity-critical-mark: #D4341E; --severity-critical-tint: #381610;
+  --cat-blue: #C4E1F0;
+  --media-cast: 0 28px 60px -14px oklch(0 0 0 / 0.70), 0 8px 18px -6px oklch(0 0 0 / 0.50);
+}
